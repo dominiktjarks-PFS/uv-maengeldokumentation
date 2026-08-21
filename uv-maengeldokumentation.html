@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F3F4F5">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEQUlEQVR4nO3dQW7bMBRFUabozJvIIKPMvLkuIpvrajrvQIWAwn4SJdH8P+/fMw8ikFekzNjO2/vHZwOe+RF9AciLOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAHpZ/QF/Of3rz/RlxDv/nWLvoR/3jJ8HJImngqvJDgOstgW20dkHJTRKSqRsAdSyugXNVYxcVDGUSEjFhAHZZwzf9xmx0EZV0wevalxUMZ1M8eQE1JI817KdiYffvITqH9VmDNKuVaOymW01u5ft1QjkCiOVOMSKM84TIpjd8HMMyIZ7I7GnMfSFCsHZTzKMCa5/mQ/0OSXzRnmcjjDOEJOU5ZfapZIim1loNhzNrNTPrc4MJBVHBlu3AzXMIpVHBiLOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigGQVR4aPjWS4hlGs4gjnVEbziyNweszKaH5xtKBvufAro1l+VnbRP1vbH0OynPVOhisHRiEOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggVY/D6Z8cDGf77vNt/U1Y/gumTrXiOL1OrD9YqpJC28qQHaTUNlRi5Rg7o3U2Gv+V40X3eoUlxDyOl06hfR/OcUyYPO8+bOOYNm3GfXjGMXnCXPswjCPw35WbcYujf5KW73jZfUU66ns+viO3ODodOqWocKTxlFUcPffuuS+F6vwps8XDKo5dF9eAakuITxxJ7toklzGETxy7htz3pRaPKnEMnNQ6fVSJAyeYxJFqp091MVeYxLFt+EZQZGcpEQfOIQ5IxAGpxHtItxV5gDiBlQMScUAqEcfwgwebk4xtJnGkem5IdTFXmMSBV6gSx8CNoMie0urE0fis7HE+cSTZ6ZNcxhA+cfS4eN+XWjaaWRyd7wE+McedP+W0bDSzOPod6qPagrFy+9vK/evWOZe7X9ZztAmzZaP5xdGO9LEYsjD4ldFct5XJU2VZRnONo02cMNcymnEcbcq0GZfRvONoL5487zKafRztZVNoX0azfLXyaJnIUccVFbJY+K8cKz4re1SJlWO1Ti0HXD1qxbHqrKRmE6uicayKT/+2Qs8cOCpFHGX/7Lkhw5ikiAM5TYpjd2vPcKPksTsacx6VEq0c9LHIMw6J4miZxiVEtjcjvr1/fM75Ta383I8yLY6pKweHCtfNHMNc2wpSmR0Hi8cVk0cvYOWgj3Pmj1vMtkIfR4WMWNgzB330ixqrqS9lH/HidlvsLRQcx4JEHmVYWVPEsaKSliOLRa44kAqHYJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oD0F9dxGHpoyrsoAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEQUlEQVR4nO3dQW7bMBRFUabozJvIIKPMvLkuIpvrajrvQIWAwn4SJdH8P+/fMw8ikFekzNjO2/vHZwOe+RF9AciLOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAHpZ/QF/Of3rz/RlxDv/nWLvoR/3jJ8HJImngqvJDgOstgW20dkHJTRKSqRsAdSyugXNVYxcVDGUSEjFhAHZZwzf9xmx0EZV0wevalxUMZ1M8eQE1JI817KdiYffvITqH9VmDNKuVaOymW01u5ft1QjkCiOVOMSKM84TIpjd8HMMyIZ7I7GnMfSFCsHZTzKMCa5/mQ/0OSXzRnmcjjDOEJOU5ZfapZIim1loNhzNrNTPrc4MJBVHBlu3AzXMIpVHBiLOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigGQVR4aPjWS4hlGs4gjnVEbziyNweszKaH5xtKBvufAro1l+VnbRP1vbH0OynPVOhisHRiEOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggVY/D6Z8cDGf77vNt/U1Y/gumTrXiOL1OrD9YqpJC28qQHaTUNlRi5Rg7o3U2Gv+V40X3eoUlxDyOl06hfR/OcUyYPO8+bOOYNm3GfXjGMXnCXPswjCPw35WbcYujf5KW73jZfUU66ns+viO3ODodOqWocKTxlFUcPffuuS+F6vwps8XDKo5dF9eAakuITxxJ7toklzGETxy7htz3pRaPKnEMnNQ6fVSJAyeYxJFqp091MVeYxLFt+EZQZGcpEQfOIQ5IxAGpxHtItxV5gDiBlQMScUAqEcfwgwebk4xtJnGkem5IdTFXmMSBV6gSx8CNoMie0urE0fis7HE+cSTZ6ZNcxhA+cfS4eN+XWjaaWRyd7wE+McedP+W0bDSzOPod6qPagrFy+9vK/evWOZe7X9ZztAmzZaP5xdGO9LEYsjD4ldFct5XJU2VZRnONo02cMNcymnEcbcq0GZfRvONoL5487zKafRztZVNoX0azfLXyaJnIUccVFbJY+K8cKz4re1SJlWO1Ti0HXD1qxbHqrKRmE6uicayKT/+2Qs8cOCpFHGX/7Lkhw5ikiAM5TYpjd2vPcKPksTsacx6VEq0c9LHIMw6J4miZxiVEtjcjvr1/fM75Ta383I8yLY6pKweHCtfNHMNc2wpSmR0Hi8cVk0cvYOWgj3Pmj1vMtkIfR4WMWNgzB330ixqrqS9lH/HidlvsLRQcx4JEHmVYWVPEsaKSliOLRa44kAqHYJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oD0F9dxGHpoyrsoAAAAAElFTkSuQmCC">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22UV-M%C3%A4ngeldokumentation%22%2C%20%22short_name%22%3A%20%22UV-M%C3%A4ngel%22%2C%20%22start_url%22%3A%20%22./uv-maengeldokumentation.html%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23F3F4F5%22%2C%20%22theme_color%22%3A%20%22%23F3F4F5%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEgElEQVR4nO3dQW7bMBBGYbrozpfIIqvsfLkewpfrabrvgoAQOIZF6x9yRjPvQ5dNopAvpKxYyuXj86sBR/3yPgCcGwFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQ/PY%2BgOf%2B/vnnfQgR3e5X70N4dAn1cAW6GRSnpCgBkc4BETIKcQ5EPcdEGDf/gCKMwnm5j55zQO7ffwK%2BY%2BgZEPVYcRxJt4Cox5bXePoERD0zuIyqQ0DUM8/6sQ16JbqLcJ0jiLA/dasvJA4OBOk8FXD0wq1ApPNCH5xQq5H/hUSc2tKAdn90WH5G7I7SyiWKFQiSQOdA85Yfx5OGSd/U7X4NciaUfwXyHegg0zxP8oAizF%2BEY5gnc0BxZi7OkZhLG1C0OYt2PFbSBoQ1CAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIkrQBRXtOQ7TjsZI2oBZpzuIcibnMAbUYMxfhGOZJHlDznr/c9bRQj3eZ591ZfH0bcvom3pJ/BcJUBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAT0KOtfhpukxG09I8a76f%2BTm3u66gEdXm%2B2DyxeUt2ArLaq4gtS0XMg8xOdsmdOFQOaNNk1G6q1hc2e44LbWaEVaNkKUWopqhLQ4kmt01CVgDBJiYBc1oMii1D%2BgMYn8na/9n%2B7/838S59X8oDeqmf809LQptbL%2BKeOveruH5W%2Bj12ZV6CR2RWv2Yx8eO7IMge0y%2BSKX6nLhj%2BVDgi6tAHtbhyGK8fup0q8i6UN6DXzfafsRlY0IFjJGVDALSPgIZnIGdBrk7abmrtYxYBgiIAgISBICAgSfpn6RM3T4WNYgSAhIEgqBsR9YYZyBhTwJCbgIZnIGRCWKRoQ98ZbSRvQyvforHzvUTRpA8IapQMyWYTKbl5d5oAW3DKx4MaP4PhVxsFnshRfeDaZV6A27RbSSTe8nlH%2BFeh2vw7O9%2B5zM99dddLX0yoE1N5pqDPZnirU09JvYZitSkCL14Miy0%2BrE1BbOKl16mlFzoE2s5/JUiqdrtAKtOG%2BMEMVA2rcG2%2Bn1hb2ndV2Vjadrm5A3Tb9XCQ8pnpAm8GS6OYBAT0ikbcUPYmGlUAB8QaJcXHGKlBAOKOlAVV%2BGKWhUO/hZwWCJNyrsIJ/9G9cwBX68vH5tfhL8n7QA8IOWrgV6LuAP3B44HAOxLoyz/qx9TmJpqEZXEbV7VUYDdnyGk/Pl/E0ZMVxJJ2vA9GQzncM/S8k0pDCffT8A2oBRuGkIoybw4XEF7jwMyhCOl2sgDaU9FScbjZBA8JZhDgHwnkRECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECT/ARRVKyJT84Q2AAAAAElFTkSuQmCC%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/png%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAANL0lEQVR4nO3dS1IbzRZGUXyDnifhhlvuMTkGweQYDf3bUIR%2BAmOEqvJxMr%2B1JkApXXl2Vsk2P379/vMAQJ7/zb4AAOYQAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQj7MvgK%2B8Pr/NvgQ46%2Bnl5%2BxL4HM/fv3%2BM/sa%2BI%2BJz/b0oA4BmM/QJ5YYzCUAMxn98CAD8wjABOY%2BfEoJBhOAoYx%2BuEkGhhGAQYx%2BuIsMDODfAYxg%2BsO97JoBPAH05SaGkzwK9OMJoCPTH86zj/oRgF7ctdCK3dSJV0DtuVmhE6%2BD2vIE0JjpD/3YX20JQEvuTujNLmtIAJpxX8IY9lorAtCGOxJGsuOaEIAG3Iswnn13ngCc5S6EWey%2BkwQAIJQAnOIAAnPZg2cIwHHuPKjATjxMAA5yz0Ed9uMxAgAQSgCOcNyAauzKAwTgbu4zqMnevJcAAIQSgPs4YkBlduhdBAAglF8Ic4dZhwu/BINF2TLFPc6%2BAP7JTczqrvewNzM1CUBFRj%2BbudzSMlCNV0DfNebeNfrZnq1Uhy%2BBC3HLksB9XocngG/pfWaxJQhkW03nCWA%2BtymZ3PnTCQBAKAGYzCGIZO7/uQTgtn5vKt390G8X%2BFunNwkAQCgBmMbxHy7shVkEACCUAMzhyAPv2RFT%2BL%2BAbvA9UhOW8QAz8bzX5zfL%2BAUBoCNz/4zr6hlhdOIV0AQJ%2B/n1%2Bc30byVkMRP2RTUCQHsJ02o8q0pzXgHRkiHV1WV5nZRpxRMAzZj%2BY1hnWhEAgFACQBuOpSNZbZoQABowj8az5pwnAAChBICzHEVnsfKcJAAAoQQAIJQAcIq3EHNZf84QAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBIBTnl5%2Bzr6EaNafMwQAIJQAAIQSAM7yFmIWK89JAgAQSgBowFF0PGvOeQJAG%2BbRSFabJgQAIJQA0Ixj6RjWmVYeZ18AW7nMptfnt9kXsiejn7Y8AdCeOdWDVaU5TwB04VGgIaOfTgSAjq6TSwkOMPfpTQAYYfws65EcE5nN%2BA4AIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQAben1%2Bm30JsIDH2RcAbQwY%2Btcf8fTys/fPggEEgLVNOewrAXsQAJZU5CWPErA0AWAlReb%2B35SAFQkAayg7%2Bj%2B4XKcMsAQBoLpVRv97MsASBIC6Vhz978kAxfl3ABS1%2BvS/2uaDsB9PAJSz38T0KEBNAkAh%2B43%2B92SAarwCooq9p/9VyMdkCQJACVFjMerDUplXQEyWOQ29DqICTwDMlDn9r8I/PtMJANMYfw8WgakEgDkMvitLwSwCwARG3gcWhCkEgNEMu09ZFsYTAIYy5r5gcRhMABjHgLvJEjGSADCI0fZNFophBIARDLW7WC7GEAC6M84OsGgMIAD0ZZAdZunoTQAAQgkAHTnDnmQB6UoA6MXwasIy0o8A0IWx1ZDFpBMBYEP%2Bn334DgGgvYkn1qeXn/2m/8SueAigB78RjE2Mmc6Xn2IcswdPADQ2fjh2PfUX%2BYkPqkMHAkBLg4fUlEE88adrAG0JAKsq8k1vkcuAAwSAZoadT%2Bce/P828no8BNCQALCYUqP/vbIXBv8iALQx5mRafMiOuTwPAbQiACyj%2BPS/WOIi4UIAaGDAmXShwTrgUj0E0IQAsICFpv/FchdMJgGgukWH6aKXTRQB4CyvI6aw7JwnAJS29Dl66YsngQBwStdz6AYDtOtH8BDASQIAEEoAKGqD4//FNh%2BE/QgAFW02NDf7OGxDADjOO%2Bjp/BFwhgBQzpbn5S0/FKsTAIBQAgAQSgA4qNPb541flXT6aL4G4DABAAglAAChBIBCNn7/c7H9B2QtAgAQSgA4whePpfjj4BgBAAglAFQR8n485GOyBAEACCUAAKEEACCUAACEEgCAUAIAEOpx9gVAF/62JdzkCQAglAAAhBIAgFACABBKAABCCQBVhPyfxiEfkyUIAEAoAeAIf8u%2BFH8cHCMAAKEEgEK2fz%2B%2B/QdkLQIAEEoAAEIJAAd1%2BuJx45cknT6ab4A5TAAAQgkAQCgBoJwt3wJt%2BaFYnQBwnLfP0/kj4AwBoKLNzsubfRy2IQAUtc3Q3OaDsB8BAAglAJzS9R30Bmfnrh/BFwCcJACUtnQDlr54EggAZzmHTmHZOU8AqG7Rc/Sil00UAWAByw3T5S6YTAJAAwNeRyw0Ugdcqvc/NCEALGOJBixxkXAhALQx5kxafLyOuTzHf1oRABZTtgFlLwz%2BRQBoZtjJ9PX5rdS0HXk9jv80JACsqkgDilwGHCAAtDT4fDr3UWD8T3f8py0BoLHxQ2r8IJ4SHtOf5h5nXwC0cZnIvaekFz7sxBMA7U08q/Y7m8993eT4Tw%2BeANjQdVKfn5uO/GxMAOji6eVnhdH54Rq%2B04MKl/2B4z%2BdCAC9FGnAe9Wu5ztMf/rxHQAdGV4nWUC6EgCAUAJAX86wh1k6ehMAujPIDrBoDCAAjGCc3cVyMYYAMIih9k0WimEEgHGMtpssESMJAEMZcF%2BwOAwmAIxmzH3KsjCeADCBYfeBBWEKAWAOI%2B/KUjCLADCNwfdgEZhKAJgpfPyFf3ym87%2BBMtllCK74/3SeYfRTgScASogaiFEflsoEgCpCxmLIx2QJXgFRyN6vg4x%2BqhEAytkvA0Y/NXkFRFHbDM1tPgj78QRAXas/Chj9FCcAVLdiBox%2BliAArGGVDBj9LEQAWMl1vFYrgbnPigSAJRUpgbnP0gSAtU0pgbnPHgSATbwfyj1iYOizHwFgQ38P63uTYNyTQACIYKDD3/xLYIBQAjBBtb/CCBXYF%2BMJAEAoAbjBu2NYl/37NQGYw9MuvGdHTCEAAKEEYBpHHriwF2YRAIBQAnBbv%2B%2BRHHyg3y7wDfBNAjCZBpDM/T%2BXAACEEoD5HILI5M6f7sev339mX8MaBtysXlkSwm4qwhNAIQ5EJHCf1%2BEJ4A7DblyHF7ZkB1Xj9wFUdNknbmK24dRfkwDUdd0zSsCizP3ivAK6jxsainNg%2Bj5fAgOEEoD7OFxAZXboXQQAIJQA3M0RA2qyN%2B8lAEe4z6Aau/IAAQAIJQAHOW5AHfbjMQJwnHsOKrATDxOAU9x5MJc9eIYAAIQSgLMcQGAWu%2B8kAWjAXQjj2XfnCUAb7kUYyY5rQgCacUfCGPZaKwLQkvsSerPLGhKAxtyd0I/91ZZfCNOLXx0DDRn9PXgC6MX9Cq3YTZ0IQEfuWjjPPurHK6ARvA6CA4z%2B3jwBjOA%2BhnvZNQN4AhjKowDcZPQPIwATyAB8yugfTABmUgJ4MPfnEYD5ZIBYRv9cAlCLGLA9Q78OAShND9iAiV%2BWAACE8u8AAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEIJAEAoAQAIJQAAoQQAIJQAAIQSAIBQAgAQSgAAQgkAQCgBAAglAAChBAAglAAAhBIAgFACABBKAABCCQBAKAEACCUAAKEEACCUAACEEgCAUAIAEEoAAEL9H5uM/I/jWo9sAAAAAElFTkSuQmCC%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/png%22%7D%5D%7D">
+<title>UV-Mängeldokumentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#F3F4F5;
+    --panel:#FFFFFF;
+    --panel-alt:#F7F8F9;
+    --border:#DCE0E3;
+    --border-strong:#C4C9CD;
+    --text:#20242A;
+    --text-muted:#6B7278;
+    --amber:#EF9A1F;
+    --amber-dim:#C77E12;
+    --amber-tint:#FDF1DE;
+    --danger:#D8464C;
+    --danger-tint:#FBE7E8;
+    --low:#2E9A57;
+    --low-tint:#E4F5EA;
+    --mono:'IBM Plex Mono', monospace;
+    --cond:'Barlow Condensed', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{height:-webkit-fill-available;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    min-height:100vh;
+    min-height:100dvh;
+    min-height:-webkit-fill-available;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom));
+    font-size:16px;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .wrap{
+    max-width:920px;margin:0 auto;
+    padding:calc(24px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 40px calc(18px + env(safe-area-inset-left));
+  }
+
+  header{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .breaker-icon{flex:none;width:44px;height:44px;}
+  h1{
+    font-family:var(--cond);
+    font-weight:700;
+    font-size:28px;
+    letter-spacing:0.3px;
+    margin:0;
+    line-height:1.05;
+    text-transform:uppercase;
+    color:var(--text);
+  }
+  header .sub{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--text-muted);
+    letter-spacing:0.5px;
+    margin-top:3px;
+  }
+
+  .section-label{
+    font-family:var(--cond);
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--amber-dim);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:32px 0 12px;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, var(--border-strong), transparent);
+  }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:18px;
+    box-shadow:0 1px 2px rgba(20,20,20,0.04);
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px 16px;
+  }
+  @media(max-width:760px){ .grid{grid-template-columns:1fr;} }
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  label{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.8px;
+    color:var(--text-muted);
+  }
+  input[type=text], input[type=date], textarea, select{
+    background:var(--panel-alt);
+    border:1px solid var(--border-strong);
+    border-radius:6px;
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    padding:12px 12px;
+    outline:none;
+    width:100%;
+    min-height:46px;
+    transition:border-color .15s, box-shadow .15s;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%236B7278' stroke-width='2' fill='none' fill-rule='evenodd'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    padding-right:34px;
+  }
+  input:focus, textarea:focus, select:focus{
+    border-color:var(--amber);
+    box-shadow:0 0 0 3px var(--amber-tint);
+  }
+  textarea{resize:vertical;min-height:70px;font-family:var(--body);}
+
+  /* Buttons */
+  .btn{
+    font-family:var(--cond);
+    font-weight:600;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    font-size:15px;
+    border-radius:7px;
+    padding:13px 20px;
+    min-height:48px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:all .15s;
+  }
+  .btn-primary{background:var(--amber);color:#241A05;border-color:var(--amber);}
+  .btn-primary:hover{background:var(--amber-dim);}
+  .btn-primary:active{background:var(--amber-dim);transform:scale(0.97);}
+  .btn-ghost{background:var(--panel);color:var(--text);border-color:var(--border-strong);}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber-dim);}
+  .btn-ghost:active{border-color:var(--amber);color:var(--amber-dim);background:var(--amber-tint);transform:scale(0.97);}
+  .btn-outline-danger{background:transparent;color:var(--danger);border-color:var(--danger-tint);}
+  .btn-outline-danger:hover{background:var(--danger-tint);}
+  .btn-outline-danger:active{background:var(--danger-tint);transform:scale(0.97);}
+  .add-btn{width:100%;padding:14px;margin-top:6px;}
+  .btn-small{
+    font-size:12.5px;
+    padding:8px 12px;
+    min-height:38px;
+    border-radius:6px;
+  }
+
+  /* UV cards */
+  #uvList{display:flex;flex-direction:column;gap:16px;}
+  .empty-state{
+    border:1px dashed var(--border-strong);
+    border-radius:8px;
+    padding:36px 20px;
+    text-align:center;
+    color:var(--text-muted);
+    font-size:14px;
+    background:var(--panel);
+  }
+  .empty-state .big{
+    font-family:var(--cond);
+    font-size:19px;
+    color:var(--text);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    display:block;
+    margin-bottom:6px;
+  }
+
+  .uv-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:9px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(20,20,20,0.04);
+  }
+  .uv-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    cursor:pointer;
+    background:var(--panel-alt);
+    border-bottom:1px solid transparent;
+  }
+  .uv-card.expanded .uv-head{border-bottom-color:var(--border);}
+  .uv-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:1px;
+    color:#241A05;
+    background:var(--amber);
+    padding:5px 10px;
+    border-radius:5px;
+    font-weight:500;
+    flex:none;
+  }
+  .uv-head-title{flex:1;min-width:0;}
+  .uv-head-title .name{
+    font-family:var(--cond);
+    font-weight:600;
+    font-size:18px;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    color:var(--text);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .uv-head-title .meta{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--text-muted);
+    margin-top:2px;
+  }
+  .uv-head-actions{display:flex;align-items:center;gap:8px;flex:none;}
+  .chevron{
+    width:22px;height:22px;
+    transition:transform .2s;
+    color:var(--text-muted);
+    flex:none;
+  }
+  .uv-card.expanded .chevron{transform:rotate(180deg);}
+  .prio-dot{width:10px;height:10px;border-radius:50%;flex:none;}
+  .prio-dot.niedrig{background:var(--low);}
+  .prio-dot.mittel{background:var(--amber);}
+  .prio-dot.hoch{background:var(--danger);}
+
+  .uv-body{padding:16px;display:flex;flex-direction:column;gap:16px;}
+
+  .icon-btn{
+    background:transparent;
+    border:1px solid var(--border-strong);
+    color:var(--text-muted);
+    border-radius:6px;
+    padding:8px 11px;
+    cursor:pointer;
+    font-family:var(--body);
+    font-size:13px;
+    transition:all .15s;
+    flex:none;
+    min-height:38px;
+  }
+  .icon-btn:hover{border-color:var(--danger);color:var(--danger);background:var(--danger-tint);}
+  .icon-btn:active{border-color:var(--danger);color:var(--danger);background:var(--danger-tint);transform:scale(0.96);}
+
+  /* Defect cards */
+  #defects-tpl{display:none;}
+  .defect-list{display:flex;flex-direction:column;gap:14px;}
+  .defect-card{
+    position:relative;
+    background:var(--panel-alt);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:14px 14px 14px 16px;
+    border-left:5px solid var(--low);
+  }
+  .defect-card[data-prio="mittel"]{border-left-color:var(--amber);}
+  .defect-card[data-prio="hoch"]{border-left-color:var(--danger);}
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:1px;
+    color:var(--text);
+    background:var(--panel);
+    border:1px solid var(--border-strong);
+    padding:4px 9px;
+    border-radius:5px;
+    display:inline-block;
+    font-weight:500;
+  }
+
+  .card-fields{display:flex;flex-direction:column;gap:12px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  @media(max-width:700px){ .row2{grid-template-columns:1fr;} }
+
+  /* Photo upload */
+  .photo-drop{
+    border:1px dashed var(--border-strong);
+    border-radius:7px;
+    padding:16px;
+    text-align:center;
+    cursor:pointer;
+    color:var(--text-muted);
+    font-size:13.5px;
+    transition:border-color .15s, color .15s, background .15s;
+    background:var(--panel);
+    min-height:52px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .photo-drop:hover{border-color:var(--amber);color:var(--amber-dim);background:var(--amber-tint);}
+  .photo-drop input{display:none;}
+  .thumbs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:10px;
+  }
+  .thumb{
+    position:relative;
+    width:92px;height:92px;
+    border-radius:6px;
+    overflow:hidden;
+    border:1px solid var(--border-strong);
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .thumb button{
+    position:absolute;top:0;right:0;
+    width:32px;height:32px;
+    border-radius:0 0 0 8px;
+    border:none;
+    background:rgba(20,20,20,0.65);
+    color:#fff;
+    font-size:16px;
+    line-height:1;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .thumb button:hover{background:var(--danger);}
+  .thumb button:active{background:var(--danger);}
+
+  /* Signature */
+  .sig-box{
+    border:1px solid var(--border-strong);
+    border-radius:8px;
+    background:var(--panel-alt);
+    overflow:hidden;
+  }
+  #sigCanvas{
+    display:block;
+    width:100%;
+    height:170px;
+    touch-action:none;
+    background:#fff;
+    cursor:crosshair;
+  }
+  .sig-actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 12px;
+    background:var(--panel-alt);
+    border-top:1px solid var(--border);
+  }
+  .sig-hint{font-size:12px;color:var(--text-muted);}
+
+  /* Footer bar */
+  .footer-bar{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    background:rgba(255,255,255,0.96);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    border-top:1px solid var(--border);
+    padding:12px calc(18px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+    display:flex;
+    justify-content:center;
+    z-index:20;
+    box-shadow:0 -2px 10px rgba(0,0,0,0.04);
+  }
+  .footer-inner{
+    max-width:920px;width:100%;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .footer-inner .count{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-muted);
+    margin-right:auto;
+  }
+  .report-select{
+    min-height:44px;
+    max-width:220px;
+    font-size:14px;
+    padding:9px 30px 9px 10px;
+  }
+
+  ::placeholder{color:#9AA0A6;}
+
+  @media(max-width:600px){
+    h1{font-size:23px;}
+    .wrap{
+      padding:calc(18px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 30px calc(12px + env(safe-area-inset-left));
+    }
+    .footer-inner{flex-direction:column;align-items:stretch;justify-content:flex-start;}
+    .footer-inner .count{width:100%;text-align:left;margin-right:0;order:1;}
+    .report-select{max-width:none;width:100%;order:2;}
+    .footer-inner .btn-primary{order:3;width:100%;}
+  }@media print{
+  body > *:not(#printArea){display:none !important;}
+  #printArea{display:block !important;}
+  #printArea h1{font-size:18px;margin:0 0 4px;}
+  #printArea .meta{font-size:11px;color:#333;margin-bottom:14px;}
+  #printArea .pf-uv{margin-bottom:14px;page-break-inside:avoid;}
+  #printArea h2{font-size:13px;margin:0 0 6px;border-bottom:1px solid #999;padding-bottom:2px;}
+  #printArea .pf-defect{font-size:11px;margin-bottom:8px;padding-left:8px;border-left:2px solid #ccc;}
+  #printArea .pf-defect img{max-width:150px;max-height:110px;margin:4px 6px 0 0;border:1px solid #ccc;}
+}
+</style>
+</head>
+<body>
+<div id="printArea" style="display:none"></div>
+<div class="wrap">
+
+  <header>
+    <svg class="breaker-icon" viewBox="0 0 48 48" fill="none">
+      <rect x="6" y="4" width="36" height="40" rx="3" stroke="#EF9A1F" stroke-width="2"/>
+      <rect x="18" y="10" width="12" height="8" rx="1" fill="#EF9A1F"/>
+      <line x1="24" y1="18" x2="24" y2="24" stroke="#EF9A1F" stroke-width="2"/>
+      <circle cx="24" cy="30" r="6" stroke="#EF9A1F" stroke-width="2"/>
+      <line x1="24" y1="26" x2="24" y2="30" stroke="#EF9A1F" stroke-width="2"/>
+    </svg>
+    <div>
+      <h1>UV-Mängeldokumentation</h1>
+      <div class="sub">Erfassung &middot; Fotonachweis &middot; Prüfbericht</div>
+    </div>
+  </header>
+
+  <div class="section-label">Prüfungsdaten</div>
+  <div class="panel">
+    <div class="grid">
+      <div class="field">
+        <label for="p-objekt">Objekt / Baustelle</label>
+        <input type="text" id="p-objekt" placeholder="z.B. Wohnanlage Musterstraße 12" oninput="saveStateDebounced()">
+      </div>
+      <div class="field">
+        <label for="p-adresse">Adresse</label>
+        <input type="text" id="p-adresse" placeholder="PLZ, Ort, Straße" oninput="saveStateDebounced()">
+      </div>
+      <div class="field">
+        <label for="p-auftraggeber">Auftraggeber</label>
+        <input type="text" id="p-auftraggeber" placeholder="Firma / Ansprechpartner" oninput="saveStateDebounced()">
+      </div>
+      <div class="field">
+        <label for="p-datum">Datum der Begehung</label>
+        <input type="date" id="p-datum" oninput="saveStateDebounced()">
+      </div>
+      <div class="field">
+        <label for="p-pruefer-select">Prüfer / Elektrofachkraft</label>
+        <select id="p-pruefer-select" onchange="onPrueferChange()">
+          <option value="Tjarks">Tjarks</option>
+          <option value="Steinbach">Steinbach</option>
+          <option value="__freitext">Andere (Freitext)…</option>
+        </select>
+      </div>
+      <div class="field" id="p-pruefer-freitext-field" style="display:none;">
+        <label for="p-pruefer-freitext">Name des Prüfers</label>
+        <input type="text" id="p-pruefer-freitext" placeholder="Name eingeben" oninput="saveStateDebounced()">
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Unterverteiler</div>
+  <div id="uvList"></div>
+  <button class="btn btn-ghost add-btn" onclick="addUV()">+ Unterverteiler abschließen &amp; nächste Prüfung starten</button>
+
+  <div class="section-label">Unterschrift Prüfer</div>
+  <div class="panel">
+    <div class="sig-box">
+      <canvas id="sigCanvas"></canvas>
+      <div class="sig-actions">
+        <span class="sig-hint">Mit Finger oder Stift unterschreiben</span>
+        <button class="icon-btn btn-small" onclick="clearSignature()">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-size:11px;color:#9AA0A6;margin-top:18px;">
+    Automatische Zwischenspeicherung aktiv, keine Cloud-Übertragung · erstellt von Dominik Tjarks
+    &nbsp;·&nbsp; <a href="#" onclick="discardDraft();return false;" style="color:#9AA0A6;">Entwurf verwerfen &amp; neu beginnen</a>
+  </div>
+
+</div>
+
+<div class="footer-bar">
+  <div class="footer-inner">
+    <span class="count" id="countLabel">0 Unterverteiler &middot; 0 Mängel</span>
+    <select id="reportScope" class="report-select"></select>
+    <button class="btn btn-primary" onclick="exportPDF()">Prüfbericht erstellen</button>
+  </div>
+</div>
+
+<script>
+let uvs = [];
+let uvSeq = 0;
+let defectSeq = 0;
+const DRAFT_KEY = 'uvMaengel_draft_v1';
+let autosaveFailed = false;
+let saveTimer = null;
+
+function collectState(){
+  return {
+    savedAt: new Date().toISOString(),
+    objekt: val('p-objekt'),
+    adresse: val('p-adresse'),
+    auftraggeber: val('p-auftraggeber'),
+    datum: val('p-datum'),
+    pruefer_select: document.getElementById('p-pruefer-select') ? document.getElementById('p-pruefer-select').value : '',
+    pruefer_freitext: val('p-pruefer-freitext'),
+    uvs, uvSeq, defectSeq
+  };
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(collectState()));
+    autosaveFailed = false;
+  }catch(e){
+    if(!autosaveFailed){
+      autosaveFailed = true;
+      alert('Automatische Zwischenspeicherung fehlgeschlagen – möglicherweise ist der Browser-Speicher voll (zu viele/große Fotos). Bitte den Prüfbericht zeitnah exportieren und ggf. Fotos reduzieren.');
+    }
+  }
+}
+
+function saveStateDebounced(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveState, 500);
+}
+
+function discardDraft(){
+  if(!confirm('Aktuellen Entwurf wirklich verwerfen und neu beginnen? Nicht exportierte Daten gehen verloren.')) return;
+  localStorage.removeItem(DRAFT_KEY);
+  location.reload();
+}
+
+function loadDraft(){
+  let raw;
+  try{ raw = localStorage.getItem(DRAFT_KEY); }catch(e){ return false; }
+  if(!raw) return false;
+  let d;
+  try{ d = JSON.parse(raw); }catch(e){ return false; }
+  if(!d || !Array.isArray(d.uvs) || d.uvs.length===0) return false;
+  const when = d.savedAt ? new Date(d.savedAt).toLocaleString('de-DE') : 'unbekannt';
+  if(!confirm('Es wurde ein nicht abgeschlossener Entwurf vom ' + when + ' gefunden. Wiederherstellen?')) return false;
+  document.getElementById('p-objekt').value = d.objekt || '';
+  document.getElementById('p-adresse').value = d.adresse || '';
+  document.getElementById('p-auftraggeber').value = d.auftraggeber || '';
+  if(d.datum) document.getElementById('p-datum').value = d.datum;
+  if(d.pruefer_select) document.getElementById('p-pruefer-select').value = d.pruefer_select;
+  document.getElementById('p-pruefer-freitext').value = d.pruefer_freitext || '';
+  onPrueferChange();
+  uvs = d.uvs || [];
+  uvSeq = d.uvSeq || 0;
+  defectSeq = d.defectSeq || 0;
+  return true;
+}
+
+/* ---------- UV management ---------- */
+function addUV(){
+  uvSeq++;
+  uvs.forEach(u => u.expanded = false);
+  const uv = {
+    id: uvSeq,
+    bezeichnung: '',
+    standort: '',
+    expanded: true,
+    defects: []
+  };
+  uvs.push(uv);
+  render();
+  saveState();
+  setTimeout(() => {
+    const el = document.querySelector('.uv-card[data-uid="'+uv.id+'"]');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 50);
+}
+
+function toggleUV(id){
+  const uv = uvs.find(u => u.id === id);
+  if(uv) uv.expanded = !uv.expanded;
+  render();
+}
+
+function removeUV(id, evt){
+  if(evt) evt.stopPropagation();
+  if(!confirm('Diese Unterverteiler-Prüfung inkl. aller Mängel wirklich löschen?')) return;
+  uvs = uvs.filter(u => u.id !== id);
+  render();
+  saveState();
+}
+
+function updateUVField(id, field, value){
+  const uv = uvs.find(u => u.id === id);
+  if(uv) uv[field] = value;
+  saveStateDebounced();
+  renderCounts();
+  const meta = document.querySelector('.uv-card[data-uid="'+id+'"] .uv-head-title .name');
+  if(meta && field === 'bezeichnung'){
+    meta.textContent = value || ('Unterverteiler ' + indexLabel(id));
+  }
+}
+
+function indexLabel(id){
+  const idx = uvs.findIndex(u => u.id === id);
+  return 'UV ' + (idx+1);
+}
+
+function checkDuplicateUV(id){
+  const uv = uvs.find(u => u.id === id);
+  if(!uv || !uv.bezeichnung.trim()) return;
+  const dup = uvs.some(u => u.id !== id && u.bezeichnung.trim().toLowerCase() === uv.bezeichnung.trim().toLowerCase());
+  if(dup){
+    alert('Hinweis: Die Bezeichnung "' + uv.bezeichnung.trim() + '" wird bereits für einen anderen Unterverteiler verwendet.');
+  }
+}
+
+/* ---------- Defect management ---------- */
+function addDefect(uvId){
+  const uv = uvs.find(u => u.id === uvId);
+  if(!uv) return;
+  defectSeq++;
+  uv.defects.push({
+    id: defectSeq,
+    position: '',
+    beschreibung: '',
+    prioritaet: 'mittel',
+    status: 'offen',
+    photos: []
+  });
+  render();
+  saveState();
+}
+
+function removeDefect(uvId, defId){
+  if(!confirm('Diesen Mangel wirklich löschen?')) return;
+  const uv = uvs.find(u => u.id === uvId);
+  if(!uv) return;
+  uv.defects = uv.defects.filter(d => d.id !== defId);
+  render();
+  saveState();
+}
+
+function updateDefectField(uvId, defId, field, value){
+  const uv = uvs.find(u => u.id === uvId);
+  const d = uv && uv.defects.find(x => x.id === defId);
+  if(d) d[field] = value;
+  saveStateDebounced();
+  if(field === 'prioritaet'){
+    const card = document.querySelector('.defect-card[data-id="'+defId+'"]');
+    if(card) card.setAttribute('data-prio', value);
+  }
+}
+
+function handlePhotos(uvId, defId, fileList){
+  const uv = uvs.find(u => u.id === uvId);
+  const d = uv && uv.defects.find(x => x.id === defId);
+  if(!d) return;
+  Array.from(fileList).forEach(file => {
+    if(!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        d.photos.push({
+          dataUrl: e.target.result,
+          w: img.naturalWidth,
+          h: img.naturalHeight
+        });
+        renderThumbs(defId);
+        saveState();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removePhoto(defId, idx){
+  const d = findDefectById(defId);
+  if(!d) return;
+  d.photos.splice(idx,1);
+  renderThumbs(defId);
+  saveState();
+}
+
+function findDefectById(defId){
+  for(const uv of uvs){
+    const d = uv.defects.find(x => x.id === defId);
+    if(d) return d;
+  }
+  return null;
+}
+
+function renderThumbs(defId){
+  const d = findDefectById(defId);
+  const box = document.querySelector('.thumbs[data-id="'+defId+'"]');
+  if(!d || !box) return;
+  box.innerHTML = d.photos.map((p, idx) => `
+    <div class="thumb">
+      <img src="${p.dataUrl}" alt="Foto">
+      <button onclick="removePhoto(${defId}, ${idx})" title="Foto entfernen">&times;</button>
+    </div>
+  `).join('');
+}
+
+/* ---------- Prüfer dropdown ---------- */
+function onPrueferChange(){
+  const sel = document.getElementById('p-pruefer-select');
+  const field = document.getElementById('p-pruefer-freitext-field');
+  field.style.display = sel.value === '__freitext' ? 'flex' : 'none';
+  saveStateDebounced();
+}
+
+function getPrueferName(){
+  const sel = document.getElementById('p-pruefer-select');
+  if(sel.value === '__freitext'){
+    return document.getElementById('p-pruefer-freitext').value.trim();
+  }
+  return sel.value;
+}
+
+/* ---------- Render ---------- */
+function render(){
+  const list = document.getElementById('uvList');
+
+  if(uvs.length === 0){
+    list.innerHTML = `<div class="empty-state">
+      <span class="big">Noch keine Unterverteiler-Prüfung gestartet</span>
+      Klicke unten auf „Unterverteiler abschließen &amp; nächste Prüfung starten“, um die erste UV anzulegen.
+    </div>`;
+    renderCounts();
+    renderReportOptions();
+    return;
+  }
+
+  list.innerHTML = uvs.map((uv, uvIdx) => {
+    const highestPrio = uv.defects.some(d=>d.prioritaet==='hoch') ? 'hoch'
+      : uv.defects.some(d=>d.prioritaet==='mittel') ? 'mittel'
+      : uv.defects.length ? 'niedrig' : null;
+
+    return `
+    <div class="uv-card ${uv.expanded?'expanded':''}" data-uid="${uv.id}">
+      <div class="uv-head" onclick="toggleUV(${uv.id})">
+        <span class="uv-tag">UV ${uvIdx+1}</span>
+        ${highestPrio ? `<span class="prio-dot ${highestPrio}" title="Höchste Priorität: ${highestPrio}"></span>` : ''}
+        <div class="uv-head-title">
+          <div class="name">${escapeHtml(uv.bezeichnung) || ('Unterverteiler ' + (uvIdx+1))}</div>
+          <div class="meta">${uv.defects.length} Mangel/Mängel${uv.standort ? ' · ' + escapeHtml(uv.standort) : ''}</div>
+        </div>
+        <div class="uv-head-actions">
+          <button class="icon-btn btn-small" onclick="removeUV(${uv.id}, event)">Löschen</button>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      ${uv.expanded ? `
+      <div class="uv-body">
+        <div class="grid">
+          <div class="field">
+            <label>Bezeichnung der UV</label>
+            <input type="text" value="${escapeAttr(uv.bezeichnung)}" placeholder="z.B. UV 3.OG links"
+              oninput="updateUVField(${uv.id}, 'bezeichnung', this.value)" onblur="checkDuplicateUV(${uv.id})">
+          </div>
+          <div class="field">
+            <label>Standort im Gebäude</label>
+            <input type="text" value="${escapeAttr(uv.standort)}" placeholder="z.B. Keller, Zählerraum"
+              oninput="updateUVField(${uv.id}, 'standort', this.value)">
+          </div>
+        </div>
+
+        <div class="defect-list">
+          ${uv.defects.map((d, dIdx) => `
+            <div class="defect-card" data-id="${d.id}" data-prio="${d.prioritaet}">
+              <div class="card-top">
+                <span class="tag">UV${uvIdx+1}-M${dIdx+1}</span>
+                <button class="icon-btn btn-small" onclick="removeDefect(${uv.id}, ${d.id})">Löschen</button>
+              </div>
+              <div class="card-fields">
+                <div class="field full">
+                  <label>Bauteil / Position (optional)</label>
+                  <input type="text" value="${escapeAttr(d.position)}" placeholder="z.B. Sicherungsautomat B16, Feld 3"
+                    oninput="updateDefectField(${uv.id}, ${d.id}, 'position', this.value)">
+                </div>
+                <div class="field full">
+                  <label>Mangelbeschreibung</label>
+                  <textarea placeholder="Was wurde festgestellt? Norm-/Vorschriftbezug falls bekannt..."
+                    oninput="updateDefectField(${uv.id}, ${d.id}, 'beschreibung', this.value)">${escapeHtml(d.beschreibung)}</textarea>
+                </div>
+                <div class="row2">
+                  <div class="field">
+                    <label>Priorität</label>
+                    <select onchange="updateDefectField(${uv.id}, ${d.id}, 'prioritaet', this.value)">
+                      <option value="niedrig" ${d.prioritaet==='niedrig'?'selected':''}>Niedrig</option>
+                      <option value="mittel" ${d.prioritaet==='mittel'?'selected':''}>Mittel</option>
+                      <option value="hoch" ${d.prioritaet==='hoch'?'selected':''}>Hoch</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Status</label>
+                    <select onchange="updateDefectField(${uv.id}, ${d.id}, 'status', this.value)">
+                      <option value="offen" ${d.status==='offen'?'selected':''}>Offen</option>
+                      <option value="behoben" ${d.status==='behoben'?'selected':''}>Behoben</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>&nbsp;</label>
+                    <div style="font-family:var(--mono); font-size:12px; color:var(--text-muted); padding-top:12px;">
+                      ${d.photos.length} Foto(s)
+                    </div>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label>Fotos</label>
+                  <div class="photo-drop" onclick="document.getElementById('file-${d.id}').click()">
+                    Foto(s) auswählen oder mit der Kamera aufnehmen
+                    <input type="file" id="file-${d.id}" accept="image/*" multiple capture="environment"
+                      onchange="handlePhotos(${uv.id}, ${d.id}, this.files)">
+                  </div>
+                  <div class="thumbs" data-id="${d.id}"></div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <button class="btn btn-ghost add-btn" onclick="addDefect(${uv.id})">+ Mangel in dieser UV hinzufügen</button>
+      </div>
+      ` : ''}
+    </div>
+  `}).join('');
+
+  uvs.forEach(uv => uv.defects.forEach(d => renderThumbs(d.id)));
+  renderCounts();
+  renderReportOptions();
+}
+
+function renderCounts(){
+  const totalDefects = uvs.reduce((sum,u)=>sum+u.defects.length,0);
+  document.getElementById('countLabel').textContent =
+    uvs.length + (uvs.length===1?' Unterverteiler':' Unterverteiler') + ' · ' +
+    totalDefects + (totalDefects===1?' Mangel':' Mängel');
+}
+
+function renderReportOptions(){
+  const sel = document.getElementById('reportScope');
+  const prevVal = sel.value;
+  let opts = `<option value="all">Alle Unterverteiler</option>`;
+  opts += uvs.map((uv, idx) => `<option value="${uv.id}">UV ${idx+1}${uv.bezeichnung ? ' – ' + escapeHtml(uv.bezeichnung) : ''}</option>`).join('');
+  sel.innerHTML = opts;
+  if([...sel.options].some(o=>o.value===prevVal)) sel.value = prevVal;
+}
+
+function escapeHtml(str){
+  return (str || '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function escapeAttr(str){ return escapeHtml(str); }
+
+/* ---------- Signature pad ---------- */
+let sigCtx, sigDrawing = false, hasSignature = false;
+
+function setupSignaturePad(){
+  const canvas = document.getElementById('sigCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  sigCtx = canvas.getContext('2d');
+  sigCtx.scale(dpr, dpr);
+  sigCtx.lineWidth = 2.2;
+  sigCtx.lineCap = 'round';
+  sigCtx.strokeStyle = '#20242A';
+
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  canvas.addEventListener('pointerdown', e => {
+    sigDrawing = true;
+    hasSignature = true;
+    const p = pos(e);
+    sigCtx.beginPath();
+    sigCtx.moveTo(p.x, p.y);
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if(!sigDrawing) return;
+    const p = pos(e);
+    sigCtx.lineTo(p.x, p.y);
+    sigCtx.stroke();
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(evt => {
+    canvas.addEventListener(evt, () => { sigDrawing = false; });
+  });
+}
+
+function clearSignature(){
+  const canvas = document.getElementById('sigCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  sigCtx.clearRect(0,0,canvas.width/dpr, canvas.height/dpr);
+  hasSignature = false;
+}
+
+window.addEventListener('resize', () => {
+  const canvas = document.getElementById('sigCanvas');
+  const prevData = hasSignature ? canvas.toDataURL() : null;
+  setupSignaturePad();
+  if(prevData){
+    const img = new Image();
+    img.onload = () => {
+      const rect = canvas.getBoundingClientRect();
+      sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+    };
+    img.src = prevData;
+  }
+});
+
+/* ---------- PDF Export ---------- */
+function exportPDF(){
+  if(!window.jspdf){
+    alert('Die PDF-Bibliothek konnte nicht geladen werden (kein Internetzugriff oder blockiert). Es wird stattdessen die Druckansicht geöffnet – darüber kann als PDF gespeichert werden.');
+    printFallback();
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'mm', format:'a4' });
+  const pageW = 210, pageH = 297, margin = 16;
+  const contentW = pageW - margin*2;
+  let y = margin;
+
+  const AMBER = [239,154,31];
+  const DARK = [32,36,42];
+  const MUTED = [107,114,120];
+  const LOW = [46,154,87];
+  const HIGH = [216,70,76];
+  const BORDER = [220,224,227];
+
+  function checkPageBreak(neededH){
+    if(y + neededH > pageH - margin){
+      doc.addPage();
+      y = margin;
+    }
+  }
+
+  function drawHeader(title){
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(18);
+    doc.setTextColor(...DARK);
+    doc.text(title, margin, y);
+    y += 8;
+    doc.setDrawColor(...AMBER);
+    doc.setLineWidth(0.8);
+    doc.line(margin, y, margin+30, y);
+    y += 8;
+  }
+
+  function drawProjectInfo(){
+    const proj = [
+      ['Objekt / Baustelle', val('p-objekt')],
+      ['Adresse', val('p-adresse')],
+      ['Auftraggeber', val('p-auftraggeber')],
+      ['Prüfer / Elektrofachkraft', getPrueferName()],
+      ['Datum der Begehung', formatDate(val('p-datum'))]
+    ];
+    doc.setFontSize(9.5);
+    const colW = contentW/2;
+    proj.forEach((row, i) => {
+      const col = i % 2;
+      const rowIdx = Math.floor(i/2);
+      const x = margin + col*colW;
+      const yy = y + rowIdx*11;
+      doc.setFont('helvetica','normal');
+      doc.setTextColor(...MUTED);
+      doc.text(row[0].toUpperCase(), x, yy);
+      doc.setFont('helvetica','bold');
+      doc.setTextColor(...DARK);
+      doc.text(row[1] || '-', x, yy+5);
+    });
+    y += Math.ceil(proj.length/2)*11 + 6;
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.3);
+    doc.line(margin, y, pageW-margin, y);
+    y += 10;
+  }
+
+  function drawUV(uv, uvNumber){
+    checkPageBreak(20);
+    doc.setFillColor(...AMBER);
+    doc.roundedRect(margin, y, 20, 7, 1.2, 1.2, 'F');
+    doc.setFont('courier','bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...DARK);
+    doc.text('UV ' + uvNumber, margin+10, y+4.8, {align:'center'});
+
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(13);
+    doc.setTextColor(...DARK);
+    const uvName = uv.bezeichnung || ('Unterverteiler ' + uvNumber);
+    doc.text(uvName, margin+24, y+5.2);
+    y += 10;
+
+    if(uv.standort){
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...MUTED);
+      doc.text('Standort: ' + uv.standort, margin+24, y);
+      y += 6;
+    }
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...MUTED);
+    doc.text(uv.defects.length + (uv.defects.length===1?' Mangel erfasst':' Mängel erfasst'), margin+24, y);
+    y += 8;
+
+    if(uv.defects.length === 0){
+      doc.setFont('helvetica','italic');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...MUTED);
+      doc.text('Keine Mängel an dieser Unterverteiler festgestellt.', margin, y);
+      y += 8;
+    }
+
+    uv.defects.forEach((d, dIdx) => {
+      checkPageBreak(26);
+      const label = 'UV' + uvNumber + '-M' + (dIdx+1);
+
+      doc.setFillColor(245,246,247);
+      doc.setDrawColor(...BORDER);
+      doc.roundedRect(margin, y, 24, 6, 1, 1, 'FD');
+      doc.setFont('courier','bold');
+      doc.setFontSize(8);
+      doc.setTextColor(...DARK);
+      doc.text(label, margin+12, y+4.1, {align:'center'});
+
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...DARK);
+      if(d.position){
+        doc.text(d.position, margin+28, y+4.3);
+      }
+
+      const prioColor = d.prioritaet === 'hoch' ? HIGH : (d.prioritaet === 'niedrig' ? LOW : AMBER);
+      const prioLabel = d.prioritaet.toUpperCase();
+      doc.setFontSize(8);
+      const badgeW = doc.getTextWidth(prioLabel) + 6;
+      doc.setFillColor(...prioColor);
+      doc.roundedRect(pageW-margin-badgeW, y, badgeW, 6, 1, 1, 'F');
+      doc.setFont('helvetica','bold');
+      doc.setTextColor(255,255,255);
+      doc.text(prioLabel, pageW-margin-badgeW/2, y+4.1, {align:'center'});
+
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...MUTED);
+      doc.text('Status: ' + (d.status === 'behoben' ? 'Behoben' : 'Offen'), pageW-margin-badgeW, y+10.5);
+
+      y += 10;
+
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(10);
+      doc.setTextColor(60,60,60);
+      const descText = d.beschreibung || '(keine Beschreibung)';
+      const lines = doc.splitTextToSize(descText, contentW - 4);
+      checkPageBreak(lines.length*5 + 4);
+      doc.text(lines, margin+2, y);
+      y += lines.length*5 + 4;
+
+      if(d.photos.length){
+        const gap = 6;
+        const imgW = (contentW - 4 - gap)/2;
+        for(let i=0; i<d.photos.length; i+=2){
+          const rowPhotos = d.photos.slice(i, i+2);
+          const heights = rowPhotos.map(p => imgW * (p.h/p.w));
+          const rowH = Math.min(Math.max(...heights), 80);
+          checkPageBreak(rowH + 6);
+          rowPhotos.forEach((p, j) => {
+            const w = imgW;
+            const h = Math.min(w * (p.h/p.w), rowH);
+            const x = margin+2 + j*(imgW+gap);
+            try{
+              doc.addImage(p.dataUrl, 'JPEG', x, y, w, h, undefined, 'MEDIUM');
+            }catch(e){}
+          });
+          y += rowH + 5;
+        }
+      }
+      y += 3;
+      doc.setDrawColor(...BORDER);
+      doc.setLineWidth(0.2);
+      doc.line(margin, y, pageW-margin, y);
+      y += 8;
+    });
+    y += 4;
+  }
+
+  function drawSignature(){
+    checkPageBreak(55);
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(11);
+    doc.setTextColor(...DARK);
+    doc.text('Unterschrift Prüfer', margin, y);
+    y += 6;
+
+    const canvas = document.getElementById('sigCanvas');
+    if(hasSignature){
+      try{
+        const dataUrl = canvas.toDataURL('image/png');
+        doc.addImage(dataUrl, 'PNG', margin, y, 70, 30);
+      }catch(e){}
+    }
+    y += 32;
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.3);
+    doc.line(margin, y, margin+70, y);
+    y += 5;
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(9);
+    doc.setTextColor(...MUTED);
+    doc.text((getPrueferName() || 'Prüfer') + ', ' + (formatDate(val('p-datum')) || ''), margin, y);
+    y += 10;
+  }
+
+  // Determine scope
+  const scope = document.getElementById('reportScope').value;
+  let targetUVs = uvs;
+  let title = 'UV-Mängeldokumentation – Gesamtbericht';
+  if(scope !== 'all'){
+    const uv = uvs.find(u => String(u.id) === scope);
+    if(uv){
+      targetUVs = [uv];
+      title = 'UV-Mängeldokumentation – Einzelbericht';
+    }
+  }
+
+  drawHeader(title);
+  drawProjectInfo();
+
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(13);
+  doc.setTextColor(...DARK);
+  const totalDefects = targetUVs.reduce((s,u)=>s+u.defects.length,0);
+  doc.text('Unterverteiler (' + targetUVs.length + ') · Mängel (' + totalDefects + ')', margin, y);
+  y += 9;
+
+  if(targetUVs.length === 0){
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...MUTED);
+    doc.text('Keine Unterverteiler erfasst.', margin, y);
+    y += 8;
+  }
+
+  targetUVs.forEach((uv) => {
+    const uvNumber = uvs.findIndex(u => u.id === uv.id) + 1;
+    drawUV(uv, uvNumber);
+  });
+
+  drawSignature();
+
+  const pageCount = doc.internal.getNumberOfPages();
+  for(let i=1;i<=pageCount;i++){
+    doc.setPage(i);
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...MUTED);
+    doc.text('Seite ' + i + ' / ' + pageCount, pageW-margin, pageH-10, {align:'right'});
+    doc.text('UV-Mängeldokumentation', margin, pageH-10);
+  }
+
+  const dateStr = val('p-datum') || new Date().toISOString().slice(0,10);
+  const scopeLabel = scope === 'all' ? 'Gesamt' : 'UV' + (uvs.findIndex(u=>String(u.id)===scope)+1);
+  doc.save('UV-Maengeldokumentation_' + scopeLabel + '_' + dateStr + '.pdf');
+  localStorage.removeItem(DRAFT_KEY);
+}
+
+function printFallback(){
+  const rows = uvs.map((uv, idx) => {
+    const defectsHtml = (uv.defects||[]).map(d => `
+      <div class="pf-defect">
+        <strong>${escapeHtml(d.position || 'Ohne Position')}</strong> — ${escapeHtml(d.prioritaet)} / ${escapeHtml(d.status)}<br>
+        ${escapeHtml(d.beschreibung || '')}
+        ${(d.photos||[]).map(p => `<img src="${p.dataUrl}">`).join('')}
+      </div>`).join('') || '<em>Keine Mängel erfasst.</em>';
+    return `<div class="pf-uv">
+      <h2>UV ${idx+1}: ${escapeHtml(uv.bezeichnung || 'Ohne Bezeichnung')} ${uv.standort ? '('+escapeHtml(uv.standort)+')' : ''}</h2>
+      ${defectsHtml}
+    </div>`;
+  }).join('');
+  $printArea().innerHTML = `
+    <h1>UV-Mängeldokumentation</h1>
+    <div class="meta">
+      ${escapeHtml(val('p-objekt'))} · ${escapeHtml(val('p-adresse'))} · ${escapeHtml(val('p-auftraggeber'))}<br>
+      Datum: ${formatDate(val('p-datum'))} · Prüfer: ${escapeHtml(getPrueferName())}
+    </div>
+    ${rows}`;
+  window.print();
+}
+function $printArea(){ return document.getElementById('printArea'); }
+
+function val(id){
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+function formatDate(str){
+  if(!str) return '';
+  const [y,m,d] = str.split('-');
+  return d + '.' + m + '.' + y;
+}
+
+/* ---------- init ---------- */
+document.getElementById('p-datum').valueAsDate = new Date();
+setupSignaturePad();
+if(!loadDraft()){
+  addUV();
+} else {
+  render();
+}
+
+window.addEventListener('beforeunload', (e)=>{
+  const hasContent = uvs.some(u => u.bezeichnung.trim() || u.standort.trim() || (u.defects && u.defects.length>0));
+  if(hasContent && autosaveFailed){
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
